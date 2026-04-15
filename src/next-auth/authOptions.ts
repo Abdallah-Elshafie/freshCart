@@ -37,6 +37,8 @@ export const authOptions: NextAuthOptions = {
           if (!res.ok) {
             throw new Error(result.message);
           }
+          console.log("autrizeresult",result);
+          
           const jwt: { id: string } = jwtDecode(result.token);
           console.log(jwt);
 
@@ -61,12 +63,11 @@ export const authOptions: NextAuthOptions = {
       }
       return param.token;
     },
-    session({token,session}){
-      
+    session({session, token}) {
       session.id = token.id
 
-      return session
-    }
+      return session;
+    },
   },
   pages: {
     signIn: "/login",
